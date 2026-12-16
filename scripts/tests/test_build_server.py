@@ -26,7 +26,7 @@ class BuildConfigurationTests(unittest.TestCase):
     def test_lock_and_documentation_provenance(self):
         lock = json.loads((ROOT / "scripts/upstream.json").read_text())
         self.assertRegex(lock["revision"], r"^[0-9a-f]{40}$")
-        for name in ("README.md", "index.md"):
+        for name in ("README.md", "guide.md"):
             text = (ROOT / name).read_text()
             self.assertIn(lock["revision"], text)
             self.assertIn(lock["verified_on"], text)
@@ -96,7 +96,7 @@ class BuildConfigurationTests(unittest.TestCase):
     def test_both_release_paths_require_source_builds(self):
         workflow = (ROOT / ".github/workflows/publish.yml").read_text()
         self.assertIn("uses: ./.github/workflows/build-server.yml", workflow)
-        self.assertEqual(workflow.count("needs: server"), 2)
+        self.assertEqual(workflow.count("needs: [server, windows-sign-package]"), 2)
         self.assertEqual(workflow.count("server-artifacts/macOS.tar.gz"), 2)
         self.assertEqual(workflow.count("server-artifacts/Windows.tar.gz"), 2)
 
