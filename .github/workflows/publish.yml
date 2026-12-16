@@ -124,7 +124,7 @@ jobs:
           import hashlib, json, os, shutil, tarfile
           from pathlib import Path
 
-          root = Path(os.environ["RUNNER_TEMP"]) / "signed-artifact"
+          root = Path(".build/signed-artifact")
           evidence = json.loads((root / "evidence.json").read_text(encoding="utf-8"))
           source = evidence.get("source") or {}
           want = {
